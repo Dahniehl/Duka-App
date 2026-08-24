@@ -1,0 +1,25 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    match /merchants/{merchantId} {
+      // Public read: storefront pages look up shops by slug and need shop name / WhatsApp number.
+      allow read: if true;
+      // Only the merchant's own account can edit their shop.
+      allow create, update, delete: if request.auth != null && request.auth.uid == merchantId;
+
+      match /products/{productId} {
+        allow read: if true;
+        allow create, update, delete: if request.auth != null && request.auth.uid == merchantId;
+      }
+
+      match /orders/{orderId} {
+        // Anyone can place an order from the public storefront (no login for customers).
+        allow create: if true;
+        // Only the merchant can see or change their own order list.
+        allow read, update, delete: if request.auth != null && request.auth.uid == merchantId;
+      }
+    }
+  }
+}

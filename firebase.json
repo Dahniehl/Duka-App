@@ -1,0 +1,15 @@
+{
+  "hosting": {
+    "public": ".",
+    "ignore": ["firebase.json", "**/.*", "**/node_modules/**", "README.md"],
+    "rewrites": [
+      { "source": "/signup", "destination": "/signup.html" },
+      { "source": "/login", "destination": "/login.html" },
+      { "source": "/dashboard", "destination": "/dashboard.html" },
+      { "source": "/:shopSlug", "destination": "/store.html" }
+    ]
+  },
+  "firestore": {
+    "rules": "firestore.rules"
+  }
+}

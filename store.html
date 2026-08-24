@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Storefront — Duka</title>
+<link rel="manifest" href="manifest.json" />
+<meta name="theme-color" content="#2B3A67" />
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<link rel="stylesheet" href="css/style.css" />
+<style>
+  .shop-header { padding: 24px 20px 16px; text-align: center; }
+  .shop-header h1 { font-size: 24px; margin-bottom: 4px; }
+  .shop-header .muted { font-size: 13px; }
+
+  .qty-stepper { display: flex; align-items: center; gap: 8px; }
+  .qty-stepper button {
+    width: 26px; height: 26px; border-radius: 4px; border: 1.5px solid var(--ink);
+    background: #fff; font-weight: 700; cursor: pointer; line-height: 1;
+  }
+  .qty-stepper button:disabled { opacity: .35; cursor: not-allowed; }
+  .qty-stepper .n { font-family: var(--font-mono); font-size: 14px; min-width: 16px; text-align: center; }
+
+  .checkout-overlay {
+    position: fixed; inset: 0; background: rgba(28,27,25,0.5);
+    display: none; align-items: flex-end; justify-content: center; z-index: 50;
+  }
+  .checkout-overlay.open { display: flex; }
+  .checkout-sheet {
+    background: var(--paper); width: 100%; max-width: 480px; border-radius: 12px 12px 0 0;
+    padding: 20px; max-height: 85vh; overflow-y: auto;
+  }
+  .cart-line { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px dashed var(--line); font-size: 14px; }
+  .cart-line .amt { font-family: var(--font-mono); }
+
+  .powered { text-align: center; padding: 30px 20px 60px; font-size: 12px; color: var(--ink-soft); }
+</style>
+</head>
+<body>
+  <div class="shell" id="not-found" style="display:none;">
+    <div class="empty-state">
+      <div class="display">Shop not found</div>
+      <p>Check the link and try again.</p>
+    </div>
+  </div>
+
+  <div class="shell" id="app" style="display:none;">
+    <header class="topbar">
+      <a href="index.html" class="brand">Duka<span class="dot">.</span></a>
+    </header>
+
+    <div class="shop-header">
+      <h1 id="shop-name">—</h1>
+      <div class="muted">Tap items to add, then order on WhatsApp</div>
+    </div>
+
+    <div class="pad" style="padding-top:0;">
+      <div class="grid" id="product-grid"></div>
+      <div class="empty-state" id="product-empty" style="display:none;">
+        <div class="display">No products yet</div>
+        <p>This shop hasn't added anything for sale yet — check back soon.</p>
+      </div>
+    </div>
+
+    <div class="powered">Powered by Duka</div>
+  </div>
+
+  <div class="cart-bar" id="cart-bar" style="display:none;">
+    <span class="count" id="cart-count">0 items</span>
+    <div class="row">
+      <span class="total" id="cart-total">₦0</span>
+      <button class="btn btn-sm btn-whatsapp" id="checkout-btn">Checkout</button>
+    </div>
+  </div>
+
+  <div class="checkout-overlay" id="checkout-overlay">
+    <div class="checkout-sheet">
+      <h3 style="font-size:18px; margin-bottom:14px;">Confirm your order</h3>
+      <div id="cart-lines"></div>
+      <div class="ticket-total" style="margin-top:10px; margin-bottom:18px;">
+        <span>Total</span><span id="sheet-total">₦0</span>
+      </div>
+
+      <form id="checkout-form">
+        <div class="field">
+          <label for="c-name">Your name</label>
+          <input id="c-name" type="text" required />
+        </div>
+        <div class="field">
+          <label for="c-phone">Your phone number</label>
+          <input id="c-phone" type="tel" placeholder="0803 123 4567" required />
+        </div>
+        <p class="error-text" id="checkout-error" style="display:none;"></p>
+        <button type="submit" class="btn btn-whatsapp btn-block" id="checkout-submit">Order via WhatsApp</button>
+        <button type="button" class="btn btn-ghost btn-block" id="checkout-close" style="margin-top:8px;">Back to shop</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="spinner" id="loading-spinner"></div>
+
+  <script src="js/pwa-register.js"></script>
+  <script type="module" src="js/store.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+# Firebase CLI local cache and logs — regenerated automatically, don't commit
+.firebase/
+firebase-debug.log
+firebase-debug.*.log
+.firebaserc
+
+# OS/editor clutter
+.DS_Store
+Thumbs.db
+node_modules/

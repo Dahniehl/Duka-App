@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Duka — turn your WhatsApp sales into a real storefront</title>
+<link rel="manifest" href="manifest.json" />
+<meta name="theme-color" content="#2B3A67" />
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Duka" />
+<link rel="stylesheet" href="css/style.css" />
+<style>
+  .hero { padding: 48px 20px 32px; }
+  .hero h1 { font-size: 34px; line-height: 1.15; margin-bottom: 14px; }
+  .hero p.lede { font-size: 17px; color: var(--ink-soft); margin-bottom: 26px; }
+  .cta-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 40px; }
+
+  .mock {
+    border: 1.5px solid var(--ink);
+    border-radius: 6px;
+    overflow: hidden;
+    margin-bottom: 40px;
+  }
+  .mock-head { background: var(--ink); color: var(--paper); font-family: var(--font-mono); font-size: 12px; padding: 8px 12px; display: flex; justify-content: space-between; }
+  .mock-body { display: grid; grid-template-columns: 1fr 1fr; }
+  .mock-col { padding: 16px; }
+  .mock-col + .mock-col { border-left: 1px dashed var(--line); }
+  .mock-label { font-family: var(--font-mono); font-size: 11px; color: var(--ink-soft); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 10px; }
+  .chat-line { background: var(--paper-dim); border-radius: 10px; padding: 6px 10px; font-size: 12.5px; margin-bottom: 6px; max-width: 90%; }
+  .chat-line.lost { opacity: .4; text-decoration: line-through; }
+
+  .steps { padding: 0 20px 20px; }
+  .step { display: flex; gap: 14px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .step:last-child { border-bottom: none; }
+  .step-num { font-family: var(--font-mono); font-weight: 700; color: var(--amber); font-size: 15px; width: 22px; flex-shrink: 0; }
+  .step h3 { font-size: 15px; margin-bottom: 4px; }
+  .step p { font-size: 14px; color: var(--ink-soft); margin: 0; }
+
+  footer { padding: 30px 20px 40px; text-align: center; font-size: 13px; color: var(--ink-soft); }
+</style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a href="index.html" class="brand">Duka<span class="dot">.</span></a>
+      <div class="topbar-actions">
+        <a href="login.html" class="btn btn-ghost btn-sm">Log in</a>
+      </div>
+    </header>
+
+    <section class="hero">
+      <h1>Stop losing orders in your WhatsApp chat.</h1>
+      <p class="lede">Duka gives your shop a real catalog link and an order list — customers still order the way they already do, on WhatsApp. Nothing changes for them. Everything changes for you.</p>
+      <div class="cta-row">
+        <a href="signup.html" class="btn btn-primary">Set up my shop — free</a>
+        <a href="#how" class="btn btn-ghost">See how it works</a>
+        <button id="install-btn" class="btn btn-ghost" style="display:none;">Install app</button>
+      </div>
+
+      <div class="mock">
+        <div class="mock-head"><span>WHATSAPP DM</span><span>→</span><span>DUKA DASHBOARD</span></div>
+        <div class="mock-body">
+          <div class="mock-col">
+            <div class="mock-label">Before</div>
+            <div class="chat-line">2 gowns, size 12?</div>
+            <div class="chat-line lost">how much for the blue one</div>
+            <div class="chat-line">Sent ✅ still waiting on this one</div>
+            <div class="chat-line lost">is it still available</div>
+          </div>
+          <div class="mock-col">
+            <div class="mock-label">After</div>
+            <div class="row" style="margin-bottom:8px;"><span class="stamp stamp-new">new</span><span class="mono" style="font-size:12px;">#A41</span></div>
+            <div class="row" style="margin-bottom:8px;"><span class="stamp stamp-confirmed">confirmed</span><span class="mono" style="font-size:12px;">#A39</span></div>
+            <div class="row"><span class="stamp stamp-fulfilled">fulfilled</span><span class="mono" style="font-size:12px;">#A38</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="steps" id="how">
+      <div class="step">
+        <div class="step-num">01</div>
+        <div><h3>Add your products</h3><p>Photo, name, price, stock. Takes a few minutes.</p></div>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <div><h3>Share your link</h3><p>Drop <span class="mono">duka.app/yourshop</span> in your WhatsApp status or bio instead of your chat history.</p></div>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <div><h3>Orders land in one list</h3><p>Customers still message you on WhatsApp to confirm — but now every order is logged with what they picked, before the chat even opens.</p></div>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <div><h3>Track New → Confirmed → Fulfilled</h3><p>Stock drops automatically when an order is fulfilled. No spreadsheet, no scrolling.</p></div>
+      </div>
+    </section>
+
+    <footer>No payments held. You still get paid the way you already do.</footer>
+  </div>
+
+  <script src="js/pwa-register.js"></script>
+  <script>
+    let deferredInstallPrompt = null;
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      document.getElementById("install-btn").style.display = "inline-flex";
+    });
+    document.getElementById("install-btn").addEventListener("click", async () => {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+      document.getElementById("install-btn").style.display = "none";
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Log in — Duka</title>
+<link rel="manifest" href="manifest.json" />
+<meta name="theme-color" content="#2B3A67" />
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a href="index.html" class="brand">Duka<span class="dot">.</span></a>
+    </header>
+
+    <div class="pad">
+      <h1 style="font-size:24px; margin-bottom:24px;">Log in</h1>
+
+      <form id="login-form">
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" type="email" required />
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input id="password" type="password" required />
+        </div>
+        <p class="error-text" id="form-error" style="display:none;"></p>
+        <button type="submit" class="btn btn-primary btn-block" id="submit-btn">Log in</button>
+      </form>
+
+      <p class="center muted" style="margin-top:18px; font-size:14px;">
+        No shop yet? <a href="signup.html" style="color:var(--indigo); font-weight:600;">Set one up</a>
+      </p>
+    </div>
+  </div>
+
+  <script src="js/pwa-register.js"></script>
+  <script type="module" src="js/login.js"></script>
+</body>
+</html>

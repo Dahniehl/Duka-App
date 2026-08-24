@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dashboard — Duka</title>
+<link rel="manifest" href="manifest.json" />
+<meta name="theme-color" content="#2B3A67" />
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<link rel="stylesheet" href="css/style.css" />
+<style>
+  .shop-banner {
+    background: var(--paper-dim);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .status-tabs { display: flex; gap: 8px; margin-bottom: 16px; }
+  .status-tabs .pill {
+    font-family: var(--font-mono); font-size: 12px; padding: 6px 12px;
+    border: 1.5px solid var(--line); border-radius: 20px; cursor: pointer; color: var(--ink-soft);
+  }
+  .status-tabs .pill.active { border-color: var(--ink); color: var(--ink); background: #fff; }
+
+  #product-form-panel {
+    display: none;
+    background: #fff;
+    border: 1.5px solid var(--ink);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 20px;
+  }
+  #product-form-panel.open { display: block; }
+
+  .product-card .actions {
+    display: flex; gap: 6px; padding: 0 12px 12px;
+  }
+  .icon-btn {
+    border: 1px solid var(--line); background: #fff; border-radius: 3px;
+    font-size: 12px; padding: 5px 8px; cursor: pointer; color: var(--ink-soft);
+  }
+  .icon-btn:hover { border-color: var(--ink); color: var(--ink); }
+
+  .photo-input-wrap {
+    display: flex; align-items: center; gap: 10px;
+  }
+  .photo-preview {
+    width: 56px; height: 56px; border-radius: 4px; background: var(--paper-dim);
+    display: flex; align-items: center; justify-content: center; overflow: hidden;
+    border: 1px solid var(--line); font-size: 10px; color: var(--ink-soft); flex-shrink: 0;
+  }
+  .photo-preview img { width: 100%; height: 100%; object-fit: cover; }
+</style>
+</head>
+<body>
+  <div class="shell shell-wide" id="app" style="display:none;">
+    <header class="topbar">
+      <a href="index.html" class="brand">Duka<span class="dot">.</span></a>
+      <div class="topbar-actions">
+        <button class="btn btn-ghost btn-sm" id="logout-btn">Log out</button>
+      </div>
+    </header>
+
+    <div class="pad">
+      <div class="shop-banner">
+        <div>
+          <div style="font-weight:700; font-size:15px;" id="shop-name">—</div>
+          <span class="badge-slug" id="shop-link">duka.app/…</span>
+        </div>
+        <div class="row">
+          <button class="btn btn-sm btn-ghost" id="copy-link-btn">Copy link</button>
+          <a class="btn btn-sm btn-primary" id="view-store-link" href="#" target="_blank">View storefront</a>
+        </div>
+      </div>
+
+      <div class="tabs">
+        <div class="tab active" data-tab="products">Products</div>
+        <div class="tab" data-tab="orders">Orders</div>
+      </div>
+
+      <!-- PRODUCTS TAB -->
+      <div id="tab-products">
+        <div class="spread" style="margin-bottom:14px;">
+          <span class="muted" style="font-size:14px;" id="product-count">0 products</span>
+          <button class="btn btn-sm btn-primary" id="add-product-btn">+ Add product</button>
+        </div>
+
+        <div id="product-form-panel">
+          <h3 style="font-size:16px; margin-bottom:14px;" id="form-title">Add product</h3>
+          <form id="product-form">
+            <input type="hidden" id="product-id" />
+            <div class="field">
+              <label for="p-name">Name</label>
+              <input id="p-name" type="text" required />
+            </div>
+            <div class="field">
+              <label for="p-price">Price (₦)</label>
+              <input id="p-price" type="number" min="0" step="1" required />
+            </div>
+            <div class="field">
+              <label for="p-stock">Stock count</label>
+              <input id="p-stock" type="number" min="0" step="1" required />
+            </div>
+            <div class="field">
+              <label for="p-photo">Photo</label>
+              <div class="photo-input-wrap">
+                <div class="photo-preview" id="p-photo-preview">No photo</div>
+                <input id="p-photo" type="file" accept="image/*" />
+              </div>
+            </div>
+            <p class="error-text" id="product-form-error" style="display:none;"></p>
+            <div class="row">
+              <button type="submit" class="btn btn-primary" id="product-save-btn">Save product</button>
+              <button type="button" class="btn btn-ghost" id="product-cancel-btn">Cancel</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="grid" id="product-grid"></div>
+        <div class="empty-state" id="product-empty" style="display:none;">
+          <div class="display">No products yet</div>
+          <p>Add your first product to start sharing your storefront link.</p>
+        </div>
+      </div>
+
+      <!-- ORDERS TAB -->
+      <div id="tab-orders" style="display:none;">
+        <div class="status-tabs">
+          <div class="pill active" data-status="all">All</div>
+          <div class="pill" data-status="New">New</div>
+          <div class="pill" data-status="Confirmed">Confirmed</div>
+          <div class="pill" data-status="Fulfilled">Fulfilled</div>
+        </div>
+        <div id="orders-list"></div>
+        <div class="empty-state" id="orders-empty" style="display:none;">
+          <div class="display">No orders yet</div>
+          <p>Orders placed from your storefront will show up here.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="spinner" id="loading-spinner"></div>
+
+  <script src="js/pwa-register.js"></script>
+  <script type="module" src="js/dashboard.js"></script>
+</body>
+</html>
